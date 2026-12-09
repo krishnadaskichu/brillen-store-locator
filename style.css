@@ -1,0 +1,152 @@
+/* ============================================================================
+brillen.de — GERMANY STORE LOCATOR CUSTOM STYLES
+============================================================================ */
+
+/* Smooth scrolling & base palette */
+html {
+scroll-behavior: smooth;
+background-color: #F7F6F0;
+color: #12312A;
+}
+
+/* Custom subtle scrollbar for store directory */
+.directory-scroll::-webkit-scrollbar {
+width: 6px;
+}
+.directory-scroll::-webkit-scrollbar-track {
+background: transparent;
+}
+.directory-scroll::-webkit-scrollbar-thumb {
+background-color: #D6D5CC;
+border-radius: 9999px;
+}
+.directory-scroll::-webkit-scrollbar-thumb:hover {
+background-color: #B4B3A8;
+}
+
+/* Leaflet map container overrides */
+.leaflet-container {
+font-family: 'Inter', system-ui, sans-serif;
+background: #E8ECE7;
+z-index: 1;
+}
+
+/* Soft warm sage/cream editorial tint for OpenStreetMap tiles */
+.leaflet-tile-pane {
+filter: saturate(0.55) contrast(0.95) brightness(1.03) sepia(0.08);
+}
+
+/* ============================================================================
+CUSTOM DARK FOREST GREEN POPUP STYLING
+============================================================================ */
+.store-popup .leaflet-popup-content-wrapper {
+background: #12312A;
+color: #FFFFFF;
+border-radius: 16px;
+padding: 0;
+box-shadow: 0 18px 38px -8px rgba(18, 49, 42, 0.45);
+border: 1px solid rgba(217, 245, 140, 0.16);
+min-width: 245px;
+}
+.store-popup .leaflet-popup-content {
+margin: 0;
+width: auto !important;
+}
+.store-popup .leaflet-popup-tip {
+background: #12312A;
+}
+.store-popup .leaflet-popup-close-button {
+color: rgba(255, 255, 255, 0.65) !important;
+font-size: 18px !important;
+top: 10px !important;
+right: 10px !important;
+width: 24px !important;
+height: 24px !important;
+display: flex;
+align-items: center;
+justify-content: center;
+border-radius: 9999px;
+transition: background-color 0.15s ease, color 0.15s ease;
+}
+.store-popup .leaflet-popup-close-button:hover {
+color: #FFFFFF !important;
+background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* ============================================================================
+DIE-CUT STORE STICKER MARKERS (COMPANY 🏬 & FRANCHISE 🏪)
+============================================================================ */
+.custom-pin-wrapper {
+background: transparent;
+border: none;
+}
+.store-sticker-wrap {
+position: relative;
+display: flex;
+flex-direction: column;
+align-items: center;
+transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+transform-origin: bottom center;
+cursor: pointer;
+}
+.store-sticker-wrap:hover {
+transform: scale(1.16) translateY(-2px);
+}
+.store-sticker-wrap.is-active {
+transform: scale(1.18) translateY(-3px);
+}
+.store-sticker-badge {
+position: relative;
+z-index: 2;
+width: 38px;
+height: 38px;
+border-radius: 13px;
+background: #FFFFFF;
+border: 2.5px solid #FFFFFF;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 20px;
+line-height: 1;
+box-shadow: 0 6px 14px -3px rgba(19, 46, 36, 0.28), 0 2px 4px -1px rgba(19, 46, 36, 0.16);
+transition: box-shadow 0.2s ease;
+}
+.store-sticker-badge.is-company {
+outline: 2.5px solid #132E24;
+outline-offset: -3.5px;
+}
+.store-sticker-badge.is-franchise {
+outline: 2.5px solid #C2590A;
+outline-offset: -3.5px;
+}
+.store-sticker-wrap.is-active .store-sticker-badge {
+box-shadow: 0 0 0 5px rgba(217, 242, 155, 0.85), 0 12px 22px -4px rgba(19, 46, 36, 0.42);
+}
+.store-sticker-notch {
+position: relative;
+z-index: 1;
+width: 11px;
+height: 11px;
+margin-top: -6px;
+transform: rotate(45deg);
+border-radius: 2px;
+border: 2px solid #FFFFFF;
+box-shadow: 2px 2px 4px rgba(19, 46, 36, 0.18);
+}
+.store-sticker-notch.is-company {
+background: #132E24;
+}
+.store-sticker-notch.is-franchise {
+background: #C2590A;
+}
+
+/* Subtle map attribution pill */
+.leaflet-control-attribution {
+background: rgba(255, 255, 255, 0.82) !important;
+backdrop-filter: blur(4px);
+border-radius: 6px;
+margin: 0 12px 10px 0 !important;
+padding: 2px 8px !important;
+font-size: 10px !important;
+color: #5C6660 !important;
+}

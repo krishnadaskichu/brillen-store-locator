@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>brillen.de — Germany Store Locator</title>
+
+  <!-- Browser Tab Icon using your logo.png -->
+  <link rel="icon" type="image/png" href="./logo.png" />
+
+  <!-- Google Fonts: Instrument Serif & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Leaflet 1.9.4 CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+
+  <!-- Tailwind CSS CDN & Custom Theme Tokens -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F7F6F0',
+            forest: '#12312A',
+            'forest-light': '#1D443B',
+            sage: '#E7F0DC',
+            'sage-dark': '#C9DFB3',
+            limehl: '#D9F58C',
+            amberpin: '#C2590A',
+            'amberpin-soft': '#FEF3C7',
+            'brillen-plum': '#6B1248',
+            'brillen-green': '#56821D',
+          },
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="bg-cream text-forest font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- 1. TOP HEADER BAR WITH brillen.de LOGO                                -->
+  <!-- ===================================================================== -->
+  <header class="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-4 flex items-center justify-between">
+    <!-- Left: brillen.de Logo Image (with automatic text fallback) -->
+    <a href="#" class="flex items-center gap-2.5 group focus:outline-none" aria-label="brillen.de Store Locator Home">
+      <img
+        src="./logo.png"
+        alt="brillen.de"
+        class="h-9 sm:h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
+        onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+      />
+      <span class="hidden text-2xl font-extrabold tracking-tight leading-none select-none">
+        <span class="text-brillen-plum">brillen</span><span class="text-[#111111]">.</span><span class="text-brillen-green">de</span>
+      </span>
+    </a>
+
+    <!-- Right: Directory Anchor + Germany Badge -->
+    <div class="flex items-center gap-4 sm:gap-6">
+      <a href="#store-directory" class="text-sm font-medium text-forest/80 hover:text-forest transition-colors hidden sm:inline-block">
+        Store directory
+      </a>
+      <div class="inline-flex items-center gap-2 bg-white border border-forest/10 rounded-full px-3.5 py-1.5 shadow-sm">
+        <!-- Crisp Inline German Flag SVG -->
+        <svg class="w-4 h-3 rounded-[2px] shadow-xs shrink-0" viewBox="0 0 5 3" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="5" height="3" y="0" fill="#000000"/>
+          <rect width="5" height="2" y="1" fill="#DD0000"/>
+          <rect width="5" height="1" y="2" fill="#FFCE00"/>
+        </svg>
+        <span class="text-xs sm:text-sm font-medium text-forest">Germany</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT WRAPPER                                                  -->
+  <!-- ===================================================================== -->
+  <main class="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 flex-1 flex flex-col gap-6 pb-8">
+
+    <!-- =================================================================== -->
+    <!-- 2. HERO BANNER                                                      -->
+    <!-- =================================================================== -->
+    <section class="relative overflow-hidden rounded-3xl bg-forest text-white px-6 py-8 sm:px-10 sm:py-11 shadow-md">
+      <!-- Subtle Concentric Contour / Radar SVG Graphics on Right -->
+      <svg
+        class="pointer-events-none select-none absolute -right-12 -top-24 w-[460px] h-[460px] opacity-25"
+        viewBox="0 0 400 400"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <circle cx="230" cy="200" r="45" stroke="#D9F58C" stroke-width="0.9" stroke-opacity="0.7"/>
+        <circle cx="230" cy="200" r="75" stroke="#D9F58C" stroke-width="0.9" stroke-opacity="0.6"/>
+        <circle cx="230" cy="200" r="105" stroke="#D9F58C" stroke-width="0.9" stroke-opacity="0.5"/>
+        <circle cx="230" cy="200" r="135" stroke="#D9F58C" stroke-width="0.9" stroke-opacity="0.4"/>
+        <circle cx="230" cy="200" r="165" stroke="#D9F58C" stroke-width="0.9" stroke-opacity="0.3"/>
+        <circle cx="230" cy="200" r="195" stroke="#D9F58C" stroke-width="0.9" stroke-opacity="0.2"/>
+        <line x1="20" y1="200" x2="400" y2="200" stroke="#D9F58C" stroke-width="0.8" stroke-dasharray="3 5" stroke-opacity="0.45"/>
+        <line x1="230" y1="0" x2="230" y2="400" stroke="#D9F58C" stroke-width="0.8" stroke-dasharray="3 5" stroke-opacity="0.35"/>
+        <path d="M90 120v8M86 124h8" stroke="#D9F58C" stroke-width="1.2" stroke-opacity="0.7"/>
+        <path d="M135 280v8M131 284h8" stroke="#D9F58C" stroke-width="1.2" stroke-opacity="0.6"/>
+        <path d="M330 110v8M326 114h8" stroke="#D9F58C" stroke-width="1.2" stroke-opacity="0.6"/>
+      </svg>
+
+      <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <!-- Headline & Subtitle -->
+        <div class="max-w-2xl">
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-[64px] leading-[1.02] tracking-tight font-normal">
+            Find a brillen.de store <span class="italic text-limehl">near you.</span>
+          </h1>
+          <p class="mt-3.5 text-sm sm:text-base text-white/75 leading-relaxed max-w-xl">
+            Explore our Company and Franchise store locations across Germany on the map or in the directory.
+          </p>
+        </div>
+
+        <!-- Live Glassmorphic Stat Box -->
+        <div class="self-start md:self-center shrink-0 rounded-2xl bg-white/[0.07] backdrop-blur-md border border-white/15 px-6 py-4 min-w-[196px]">
+          <div id="hero-total-count" class="font-serif text-5xl leading-none text-limehl tracking-tight">
+            00
+          </div>
+          <div class="mt-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/85">
+            STORE LOCATIONS
+          </div>
+          <div id="hero-sub-count" class="mt-1 text-xs text-white/60 font-medium">
+            0 Company · 0 Franchise
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. MAIN SPLIT CARD (SIDEBAR + INTERACTIVE MAP)                      -->
+    <!-- =================================================================== -->
+    <section
+      id="store-directory"
+      class="bg-white rounded-3xl shadow-[0_8px_30px_rgba(18,49,42,0.06)] border border-forest/[0.06] overflow-hidden flex flex-col lg:flex-row lg:h-[650px]"
+    >
+      <!-- ================================================================= -->
+      <!-- LEFT SIDEBAR: STORE DIRECTORY                                     -->
+      <!-- ================================================================= -->
+      <aside class="w-full lg:w-[370px] shrink-0 flex flex-col border-b lg:border-b-0 lg:border-r border-forest/10 bg-white">
+        <!-- Sidebar Top Controls -->
+        <div class="p-5 sm:p-6 pb-4">
+          <h2 class="font-serif text-3xl text-forest leading-tight">Store directory</h2>
+          <p class="mt-1 text-xs sm:text-sm text-forest/60">
+            Browse our locations by city, postcode, phone, or type.
+          </p>
+
+          <!-- Search Input -->
+          <div class="mt-4 relative">
+            <span class="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-forest/45">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+              </svg>
+            </span>
+            <input
+              id="search-input"
+              type="text"
+              placeholder="Search by city, store, postcode, or phone"
+              autocomplete="off"
+              class="w-full pl-10 pr-9 py-2.5 text-sm bg-cream/70 border border-forest/12 rounded-xl text-forest placeholder:text-forest/40 focus:outline-none focus:bg-white focus:border-forest/40 focus:ring-2 focus:ring-sage transition-all"
+            />
+            <button
+              id="clear-search-btn"
+              type="button"
+              aria-label="Clear search"
+              class="hidden absolute inset-y-0 right-2.5 my-auto w-6 h-6 rounded-full text-forest/45 hover:text-forest hover:bg-forest/10 items-center justify-center transition-colors cursor-pointer"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 6 6 18"/>
+                <path d="m6 6 12 12"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Store Type Filter Pills -->
+          <div class="mt-3 flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by store type">
+            <button
+              type="button"
+              data-filter="all"
+              class="filter-pill px-3 py-1.5 rounded-full text-xs font-medium transition-all border cursor-pointer"
+            >
+              All <span class="ml-0.5 opacity-75" id="count-all">(0)</span>
+            </button>
+            <button
+              type="button"
+              data-filter="company"
+              class="filter-pill px-3 py-1.5 rounded-full text-xs font-medium transition-all border cursor-pointer"
+            >
+              Company Store <span class="ml-0.5 opacity-75" id="count-company">(0)</span>
+            </button>
+            <button
+              type="button"
+              data-filter="franchise"
+              class="filter-pill px-3 py-1.5 rounded-full text-xs font-medium transition-all border cursor-pointer"
+            >
+              Franchise Store <span class="ml-0.5 opacity-75" id="count-franchise">(0)</span>
+            </button>
+          </div>
+
+          <!-- List Header Row -->
+          <div class="mt-5 flex items-center justify-between">
+            <span id="directory-section-label" class="text-[11px] font-semibold uppercase tracking-[0.12em] text-forest/55">
+              ALL LOCATIONS
+            </span>
+            <span id="directory-count-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sage text-forest">
+              0 stores
+            </span>
+          </div>
+        </div>
+
+        <!-- Scrollable Store List -->
+        <div
+          id="store-list"
+          class="directory-scroll flex-1 overflow-y-auto px-4 sm:px-5 pb-3 space-y-2 max-h-[380px] lg:max-h-none"
+        >
+          <!-- Populated dynamically via app.js -->
+        </div>
+
+        <!-- Sidebar Footer Note -->
+        <div class="p-4 pt-2">
+          <div class="flex items-start gap-2 rounded-xl bg-cream/90 border border-forest/[0.07] px-3.5 py-2.5 text-[11px] text-forest/65 leading-snug">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 mt-0.5 shrink-0 text-forest/50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 16v-4"/>
+              <path d="M12 8h.01"/>
+            </svg>
+            <span>Update store addresses, phone numbers &amp; Google Maps links anytime inside <code class="font-mono font-semibold text-forest/80">stores.js</code>.</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ================================================================= -->
+      <!-- RIGHT PANEL: INTERACTIVE LEAFLET MAP                              -->
+      <!-- ================================================================= -->
+      <div class="relative flex-1 min-h-[460px] lg:min-h-0 bg-[#E8ECE7]">
+        <!-- Leaflet Map Container -->
+        <div id="map" class="w-full h-full min-h-[460px] lg:min-h-full"></div>
+
+        <!-- Top-Left Floating Pill: Reset Map View -->
+        <button
+          id="reset-map-btn"
+          type="button"
+          title="Fit all visible stores"
+          class="absolute top-4 left-4 z-[400] inline-flex items-center gap-2 bg-white/95 hover:bg-white text-forest text-xs font-semibold px-3.5 py-2 rounded-full shadow-md border border-forest/10 transition-all active:scale-95 cursor-pointer"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-forest/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/>
+            <line x1="9" x2="9" y1="3" y2="18"/>
+            <line x1="15" x2="15" y1="6" y2="21"/>
+          </svg>
+          <span>Map view</span>
+        </button>
+
+        <!-- Top-Right Floating Compass Badge -->
+        <div
+          aria-hidden="true"
+          class="absolute top-4 right-4 z-[400] w-9 h-9 rounded-full bg-white/95 shadow-md border border-forest/10 flex flex-col items-center justify-center leading-none select-none"
+        >
+          <span class="text-[9px] font-bold text-forest">N</span>
+          <svg class="w-2.5 h-2.5 text-forest mt-0.5" viewBox="0 0 12 12" fill="currentColor">
+            <path d="M6 1L9.5 10L6 8L2.5 10L6 1Z"/>
+          </svg>
+        </div>
+
+        <!-- Bottom-Left Floating Legend Pill -->
+        <div class="absolute bottom-4 left-4 z-[400] flex flex-wrap items-center gap-3 bg-white/95 backdrop-blur-sm px-3.5 py-2 rounded-full shadow-md border border-forest/10 text-xs font-medium text-forest">
+          <div class="flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-md bg-white border border-[#132E24] shadow-xs inline-flex items-center justify-center text-[11px] leading-none" aria-hidden="true">🏬</span>
+            <span>Company Store</span>
+          </div>
+          <span class="text-forest/20">|</span>
+          <div class="flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-md bg-white border border-[#C2590A] shadow-xs inline-flex items-center justify-center text-[11px] leading-none" aria-hidden="true">🏪</span>
+            <span>Franchise Store</span>
+          </div>
+        </div>
+
+        <!-- Bottom-Right Custom Zoom Controls -->
+        <div class="absolute bottom-9 right-4 z-[400] flex flex-col bg-white/95 rounded-xl shadow-md border border-forest/10 overflow-hidden">
+          <button
+            id="zoom-in-btn"
+            type="button"
+            aria-label="Zoom in"
+            class="w-9 h-9 flex items-center justify-center text-forest hover:bg-cream transition-colors border-b border-forest/10 cursor-pointer"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"/>
+              <path d="M12 5v14"/>
+            </svg>
+          </button>
+          <button
+            id="zoom-out-btn"
+            type="button"
+            aria-label="Zoom out"
+            class="w-9 h-9 flex items-center justify-center text-forest hover:bg-cream transition-colors cursor-pointer"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 4. CLEAN FOOTER BAR                                                   -->
+  <!-- ===================================================================== -->
+  <footer class="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-5 border-t border-forest/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-forest/65">
+    <div class="flex items-center gap-2 font-bold">
+      <img
+        src="./logo.png"
+        alt="brillen.de"
+        class="h-6 w-auto object-contain"
+        onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+      />
+      <span class="hidden text-sm font-extrabold tracking-tight">
+        <span class="text-brillen-plum">brillen</span><span class="text-[#111111]">.</span><span class="text-brillen-green">de</span>
+      </span>
+    </div>
+    <p class="text-center sm:text-right">
+      Click any store to open directly in Google Maps · Click any phone number to call.
+    </p>
+  </footer>
+
+  <!-- Leaflet 1.9.4 JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Store Data (loaded before app.js so it works offline/without Live Server) -->
+  <script src="./stores.js"></script>
+
+  <!-- Application Logic -->
+  <script src="./app.js"></script>
+</body>
+</html>
