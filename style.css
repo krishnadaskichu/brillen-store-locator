@@ -1,15 +1,4 @@
-/* ============================================================================
-brillen.de — GERMANY STORE LOCATOR CUSTOM STYLES
-============================================================================ */
-
-/* Smooth scrolling & base palette */
-html {
-scroll-behavior: smooth;
-background-color: #F7F6F0;
-color: #12312A;
-}
-
-/* Custom subtle scrollbar for store directory */
+/* Clean, slim scrollbar for the store directory sidebar */
 .directory-scroll::-webkit-scrollbar {
 width: 6px;
 }
@@ -17,136 +6,166 @@ width: 6px;
 background: transparent;
 }
 .directory-scroll::-webkit-scrollbar-thumb {
-background-color: #D6D5CC;
+background: rgba(18, 49, 42, 0.16);
 border-radius: 9999px;
 }
 .directory-scroll::-webkit-scrollbar-thumb:hover {
-background-color: #B4B3A8;
+background: rgba(18, 49, 42, 0.3);
 }
 
-/* Leaflet map container overrides */
-.leaflet-container {
-font-family: 'Inter', system-ui, sans-serif;
-background: #E8ECE7;
-z-index: 1;
-}
-
-/* Soft warm sage/cream editorial tint for OpenStreetMap tiles */
+/* Soft, desaturated editorial warm tint on OpenStreetMap tiles */
 .leaflet-tile-pane {
-filter: saturate(0.55) contrast(0.95) brightness(1.03) sepia(0.08);
+filter: saturate(0.45) contrast(0.95) brightness(1.03) sepia(0.08);
 }
 
-/* ============================================================================
-CUSTOM DARK FOREST GREEN POPUP STYLING
-============================================================================ */
+/* Keep Leaflet attribution subtle and tucked neatly in the bottom-right */
+.leaflet-control-attribution {
+font-family: 'Inter', sans-serif !important;
+font-size: 10px !important;
+background: rgba(255, 255, 255, 0.85) !important;
+color: rgba(18, 49, 42, 0.65) !important;
+padding: 2px 8px !important;
+border-top-left-radius: 8px;
+}
+.leaflet-control-attribution a {
+color: #12312a !important;
+}
+
+/* Dark forest green custom map popup */
 .store-popup .leaflet-popup-content-wrapper {
-background: #12312A;
-color: #FFFFFF;
+background: #12312a;
+color: #ffffff;
 border-radius: 16px;
 padding: 0;
-box-shadow: 0 18px 38px -8px rgba(18, 49, 42, 0.45);
-border: 1px solid rgba(217, 245, 140, 0.16);
-min-width: 245px;
+box-shadow: 0 18px 36px rgba(18, 49, 42, 0.28);
+border: 1px solid rgba(255, 255, 255, 0.08);
 }
 .store-popup .leaflet-popup-content {
 margin: 0;
-width: auto !important;
+min-width: 245px;
+max-width: 280px;
 }
 .store-popup .leaflet-popup-tip {
-background: #12312A;
+background: #12312a;
+box-shadow: 0 6px 14px rgba(18, 49, 42, 0.22);
 }
-.store-popup .leaflet-popup-close-button {
+.store-popup a.leaflet-popup-close-button {
 color: rgba(255, 255, 255, 0.65) !important;
 font-size: 18px !important;
 top: 10px !important;
 right: 10px !important;
 width: 24px !important;
 height: 24px !important;
-display: flex;
-align-items: center;
-justify-content: center;
+line-height: 24px !important;
+text-align: center;
 border-radius: 9999px;
 transition: background-color 0.15s ease, color 0.15s ease;
 }
-.store-popup .leaflet-popup-close-button:hover {
-color: #FFFFFF !important;
-background-color: rgba(255, 255, 255, 0.12);
+.store-popup a.leaflet-popup-close-button:hover {
+color: #ffffff !important;
+background: rgba(255, 255, 255, 0.12);
 }
 
-/* ============================================================================
-DIE-CUT STORE STICKER MARKERS (COMPANY 🏬 & FRANCHISE 🏪)
-============================================================================ */
+/* =============================================================================
+
+DIE-CUT STORE STICKER / EMOJI MAP MARKERS
+
+============================================================================= */
 .custom-pin-wrapper {
 background: transparent;
 border: none;
 }
+
 .store-sticker-wrap {
 position: relative;
 display: flex;
 flex-direction: column;
 align-items: center;
-transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
 transform-origin: bottom center;
 cursor: pointer;
 }
+
 .store-sticker-wrap:hover {
-transform: scale(1.16) translateY(-2px);
+transform: scale(1.14) translateY(-3px);
 }
+
 .store-sticker-wrap.is-active {
 transform: scale(1.18) translateY(-3px);
 }
+
+/* Slightly softer look for nearby (non-direct-match) store markers */
+.store-sticker-wrap.is-nearby .store-sticker-badge {
+opacity: 0.9;
+transform: scale(0.92);
+}
+
+.store-sticker-wrap.is-nearby:hover .store-sticker-badge,
+.store-sticker-wrap.is-nearby.is-active .store-sticker-badge {
+opacity: 1;
+transform: scale(1);
+}
+
 .store-sticker-badge {
-position: relative;
-z-index: 2;
 width: 38px;
 height: 38px;
-border-radius: 13px;
-background: #FFFFFF;
-border: 2.5px solid #FFFFFF;
+border-radius: 12px;
+background: #ffffff;
 display: flex;
 align-items: center;
 justify-content: center;
 font-size: 20px;
 line-height: 1;
-box-shadow: 0 6px 14px -3px rgba(19, 46, 36, 0.28), 0 2px 4px -1px rgba(19, 46, 36, 0.16);
-transition: box-shadow 0.2s ease;
-}
-.store-sticker-badge.is-company {
-outline: 2.5px solid #132E24;
-outline-offset: -3.5px;
-}
-.store-sticker-badge.is-franchise {
-outline: 2.5px solid #C2590A;
-outline-offset: -3.5px;
-}
-.store-sticker-wrap.is-active .store-sticker-badge {
-box-shadow: 0 0 0 5px rgba(217, 242, 155, 0.85), 0 12px 22px -4px rgba(19, 46, 36, 0.42);
-}
-.store-sticker-notch {
-position: relative;
-z-index: 1;
-width: 11px;
-height: 11px;
-margin-top: -6px;
-transform: rotate(45deg);
-border-radius: 2px;
-border: 2px solid #FFFFFF;
-box-shadow: 2px 2px 4px rgba(19, 46, 36, 0.18);
-}
-.store-sticker-notch.is-company {
-background: #132E24;
-}
-.store-sticker-notch.is-franchise {
-background: #C2590A;
+box-shadow: 0 5px 14px rgba(18, 49, 42, 0.22);
+border: 2.5px solid #132e24;
+transition: box-shadow 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 
-/* Subtle map attribution pill */
-.leaflet-control-attribution {
-background: rgba(255, 255, 255, 0.82) !important;
-backdrop-filter: blur(4px);
-border-radius: 6px;
-margin: 0 12px 10px 0 !important;
-padding: 2px 8px !important;
-font-size: 10px !important;
-color: #5C6660 !important;
+.store-sticker-badge.is-company {
+border-color: #132e24;
+}
+
+.store-sticker-badge.is-franchise {
+border-color: #c2590a;
+}
+
+/* Active pale lime glow ring */
+.store-sticker-wrap.is-active .store-sticker-badge {
+box-shadow: 0 0 0 5px rgba(217, 245, 140, 0.85), 0 8px 20px rgba(18, 49, 42, 0.28);
+}
+
+/* Small bottom pointer notch beneath the sticker */
+.store-sticker-notch {
+width: 9px;
+height: 9px;
+background: #ffffff;
+transform: rotate(45deg);
+margin-top: -5px;
+border-right: 2.5px solid #132e24;
+border-bottom: 2.5px solid #132e24;
+border-bottom-right-radius: 2px;
+}
+
+.store-sticker-notch.is-company {
+border-right-color: #132e24;
+border-bottom-color: #132e24;
+}
+
+.store-sticker-notch.is-franchise {
+border-right-color: #c2590a;
+border-bottom-color: #c2590a;
+}
+
+/* =============================================================================
+
+EDITABLE RADIUS INPUT STYLING
+
+============================================================================= */
+.radius-input::-webkit-outer-spin-button,
+.radius-input::-webkit-inner-spin-button {
+-webkit-appearance: none;
+margin: 0;
+}
+.radius-input {
+-moz-appearance: textfield;
 }
